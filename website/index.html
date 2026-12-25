@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docker Web Server | CodeAlpha</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>Docker Web Server</strong>
+  <nav><a href="#live">Live status</a><a href="#build">Build it</a><a href="#compare">Compare</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>This page is being served from a container</h1>
+    <p>A static website packaged with Nginx into one Docker image, so it runs the same way on any machine with Docker.</p>
+    <ol class="pipe" aria-label="Path of a request">
+      <li><b>Browser</b><small>asks for the page</small></li>
+      <li><b>Port 8080</b><small>on your computer</small></li>
+      <li><b>Port 80</b><small>inside the container</small></li>
+      <li><b>Nginx</b><small>sends the files</small></li>
+    </ol>
+    <button id="send">Send a test request</button>
+    <p id="result" role="status">Press the button to time a real request.</p>
+  </section>
+
+  <section id="live">
+    <h2>Live status</h2>
+    <p>Measured by your browser, not typed in by hand.</p>
+    <dl class="stats">
+      <div><dt>Page load time</dt><dd id="load">…</dd></div>
+      <div><dt>Server header</dt><dd id="server">…</dd></div>
+      <div><dt>Address</dt><dd id="host">…</dd></div>
+      <div><dt>Time on this page</dt><dd id="uptime">0s</dd></div>
+    </dl>
+  </section>
+
+  <section id="build">
+    <h2>Build and run it</h2>
+    <div class="tabs">
+      <button class="on" data-cmd="docker build -t codealpha-web ." data-info="Reads the Dockerfile and creates an image named codealpha-web.">Build</button>
+      <button data-cmd="docker run -d -p 8080:80 --name web codealpha-web" data-info="Starts a container in the background and maps port 8080 to port 80.">Run</button>
+      <button data-cmd="docker ps" data-info="Lists running containers so you can confirm yours is up.">Check</button>
+      <button data-cmd="docker logs web" data-info="Shows the Nginx access and error logs.">Logs</button>
+      <button data-cmd="docker stop web && docker rm web" data-info="Stops and removes the container. The image stays.">Stop</button>
+    </div>
+    <div class="term"><code id="cmd"></code><button id="copy">Copy</button></div>
+    <p id="info"></p>
+  </section>
+
+  <section id="compare">
+    <h2>Container or virtual machine?</h2>
+    <div class="scroll"><table>
+      <tr><th>Aspect</th><th>Container</th><th>Virtual machine</th></tr>
+      <tr><td>Operating system</td><td>Shares the host kernel</td><td>Runs its own full OS</td></tr>
+      <tr><td>Typical size</td><td>Megabytes</td><td>Gigabytes</td></tr>
+      <tr><td>Typical start time</td><td>Seconds or less</td><td>Tens of seconds or more</td></tr>
+      <tr><td>Isolation</td><td>Process level</td><td>Hardware level, stronger</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Key terms</h2>
+    <details open><summary>Image</summary><p>A read-only template holding the web server and your files.</p></details>
+    <details><summary>Container</summary><p>A running instance of an image.</p></details>
+    <details><summary>Dockerfile</summary><p>The text file of instructions used to build an image.</p></details>
+    <details><summary>Port mapping</summary><p>Connects a port on your computer to a port inside the container.</p></details>
+  </section>
+</main>
+
+<footer>CodeAlpha Internship, Task 4: Web Server using Docker</footer>
+<script src="script.js"></script>
+</body>
+</html>
